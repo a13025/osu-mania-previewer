@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>osu!mania预览工具</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="app" id="app">
+  <header class="head">
+    <h1>osu!mania预览工具</h1>
+  </header>
+
+  <div class="layout">
+    <!-- ---------------- 控制面板 ---------------- -->
+    <section class="panel" id="panel">
+      <div class="row">
+        <span class="row-label">铺面</span>
+        <div class="row-body">
+          <button class="btn" id="btnFile">导入 osu/osz</button>
+          <button class="btn" id="btnDir">文件夹</button>
+        </div>
+      </div>
+      <div class="source" id="sourceName" title="">未导入</div>
+
+      <div class="row">
+        <span class="row-label">难度</span>
+        <div class="row-body">
+          <select class="input grow" id="diffSelect" disabled>
+            <option value="">—</option>
+          </select>
+        </div>
+      </div>
+      <div class="hint red hidden" id="diffHint">该难度不是 4K mania，无法渲染</div>
+      <div class="hint hidden" id="stats"></div>
+
+      <div class="row">
+        <span class="row-label">下落速度</span>
+        <div class="row-body">
+          <input class="input speed" id="scrollInput" value="29" inputmode="decimal"
+                 title="osu! 官方下落速度（1–40，默认 29）" />
+          <span class="muted">1–40</span>
+          <span class="muted push">帧率</span>
+          <select class="input fps" id="fpsSelect">
+            <option value="30">30</option>
+            <option value="60" selected>60</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <span class="row-label">区间</span>
+        <div class="row-body tight">
+          <span>从</span>
+          <input class="input num" id="startInput" value="0" inputmode="decimal" />
+          <span>秒开始，渲染</span>
+          <input class="input num" id="durInput" value="30" inputmode="decimal" />
+          <span>秒</span>
+        </div>
+      </div>
+
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="chkAll" /><span class="box"></span>渲染全部</label>
+        <label class="check"><input type="checkbox" id="chkMusic" checked /><span class="box"></span>背景音乐</label>
+        <label class="check"><input type="checkbox" id="chkBg" checked /><span class="box"></span>背景图</label>
+        <label class="check"><input type="checkbox" id="chkSv" checked /><span class="box"></span>显示 SV</label>
+      </div>
+
+      <div class="row" id="dimRow">
+        <span class="row-label">背景暗度</span>
+        <div class="row-body">
+          <input type="range" id="dimInput" min="0" max="0.9" step="0.05" value="0.4" class="range" />
+          <span class="muted dim-val" id="dimVal">40%</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <span class="row-label">导出位置</span>
+        <div class="row-body">
+          <div class="path" id="outPath" title="">output/</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="btnImage" disabled>导出图片</button>
+        <button class="btn primary" id="btnVideo" disabled>导出视频</button>
+        <button class="btn hidden" id="btnCancel">取消</button>
+      </div>
+    </section>
+
+    <!-- ---------------- 预览 ---------------- -->
+    <section class="view">
+      <div class="stage">
+        <canvas id="canvas" width="960" height="540"></canvas>
+        <div class="placeholder" id="placeholder">拖放 .osz / .osu / 铺面文件夹到此处</div>
+      </div>
+      <div class="transport">
+        <button class="play" id="btnPlay" disabled aria-label="播放">▶</button>
+        <input type="range" class="range seek" id="seek" min="0" max="1" value="0" step="1" disabled />
+        <span class="time" id="timeLabel">0:00.0 / 0:00.0</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ---------------- 进度 / 状态 ---------------- -->
+  <footer class="foot">
+    <div class="progress-line">
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <span class="pct" id="pct">0%</span>
+    </div>
+    <div class="status-line">
+      <span class="status" id="status">导入 .osz、.osu 或整个铺面文件夹（支持拖放）</span>
+      <span class="job" id="jobText"></span>
+    </div>
+  </footer>
+</div>
+
+<input type="file" id="fileInput" multiple class="hidden"
+       accept=".osu,.osz,.zip,.mp3,.ogg,.wav,.m4a,.flac,.jpg,.jpeg,.png" />
+<input type="file" id="dirInput" multiple class="hidden" webkitdirectory />
+<audio id="audio" preload="auto" class="hidden"></audio>
+<div class="dropzone hidden" id="dropzone"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

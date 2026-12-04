@@ -1,80 +1,24 @@
 # osu!mania Previewer
 
-A browser-based tool for previewing and exporting osu!mania charts. It lets you import `.osu` files, `.osz` archives, or an entire chart folder, choose a difficulty, preview it in real time, and export either a still image or a rendered video.
+本地运行的 osu!mania 4K 铺面预览与导出工具：Python 负责解析、渲染和编码，网页只做交互。
 
-This project is built with React, Vite, and TypeScript, and runs entirely in the browser.
+## 运行
 
-## Features
+依赖 Python 3.10+、Pillow 和 ffmpeg（导出视频用，需在 `PATH` 中或 `pip install imageio-ffmpeg`）。
 
-- Drag-and-drop import for `.osu`, `.osz`, `.zip`, and chart folders
-- Supports 4K mania chart detection and difficulty switching
-- Real-time preview with adjustable fall speed and playback timing
-- Optional background image, background music, and SV display toggle
-- Export a single frame as PNG
-- Export a rendered chart segment or full chart as MP4
-- Custom save directory support when the browser exposes `showDirectoryPicker`
-- Includes a Python version of the preview generator for reference/export workflows
+```bash
+pip install pillow
+python -m previewer --open
+```
 
-## Supported inputs
+Windows 可直接双击 `run.bat`，其余参数见 `python -m previewer --help`。
 
-The app accepts:
+## 功能
 
-- `.osu` files
-- `.osz` archives
-- directories containing chart assets
-- audio/image files bundled with the chart
+- 导入 `.osu` / `.osz` / 铺面文件夹，切换 4K 难度并实时预览
+- 下落速度采用 osu! 官方定义（1–40，默认 29），可调 SV、背景图与暗度、背景音乐，音频同步，支持拖动进度
+- 导出 1920×1080 PNG 或 MP4（30/60 fps，可指定区间、可取消），保存到 `output/` 并自动下载
 
-It is intended for osu!mania 4K charts and will ignore unsupported difficulties or charts that cannot be rendered.
+## 归档
 
-## Tech stack
-
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS
-- Browser APIs for media decoding and file export
-
-## Local development
-
-1. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-2. Start the dev server:
-
-   ```bash
-   npm run dev
-   ```
-
-3. Build for production:
-
-   ```bash
-   npm run build
-   ```
-
-4. Preview the production build locally:
-
-   ```bash
-   npm run preview
-   ```
-
-## How to use
-
-1. Open the app in the browser.
-2. Drag a chart onto the canvas or click "导入 osu/osz" / "文件夹".
-3. Select a 4K mania difficulty from the dropdown.
-4. Adjust playback options such as speed, start time, duration, background, and music.
-5. Use the play controls to preview the chart.
-6. Click "导出图片" to save a frame or "导出视频" to render a video.
-
-## Notes
-
-- The app is optimized for browser-based chart preview and export.
-- If a chart includes no audio or background image, those toggles will be disabled automatically.
-- For a more scripting-oriented workflow, the project also includes a downloadable Python file (`osumania_preview_v0.7.py`).
-
-## License
-
-This repository does not currently declare a license file. Please check the repository settings or package metadata before using it in production or redistributing it.
+早期 React / TypeScript 实现归档在 `TypeScript` 分支。
